@@ -1,143 +1,68 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oriane Oyono Boutique</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Playfair Display', serif;
-      color: #333;
-      background-color: #fffdf9;
-    }
-    header {
-      background-color: #fff;
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #eee;
-    }
-    header h1 {
-      color: #bfa05f;
-      font-size: 1.8rem;
-    }
-    nav a {
-      margin: 0 1rem;
-      text-decoration: none;
-      color: #555;
-      font-weight: bold;
-    }
-    .hero {
-      background-image: url('https://images.unsplash.com/photo-1584999734482-0361f93f1105');
-      background-size: cover;
-      background-position: center;
-      height: 80vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
-    }
-    .hero h2 {
-      font-size: 3rem;
-      text-align: center;
-      background: rgba(0,0,0,0.4);
-      padding: 1rem 2rem;
-      border-radius: 1rem;
-    }
-    .about, .products, .contact {
-      padding: 4rem 2rem;
-      max-width: 1000px;
-      margin: auto;
-      text-align: center;
-    }
-    .about p {
-      font-size: 1.2rem;
-      line-height: 1.6;
-    }
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 2rem;
-      margin-top: 2rem;
-    }
-    .product {
-      background: white;
-      border: 1px solid #eee;
-      border-radius: 1rem;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    }
-    .product img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-    }
-    .product h3 {
-      padding: 1rem;
-      color: #bfa05f;
-    }
-    .contact p {
-      font-size: 1.1rem;
-    }
-    footer {
-      background: #f9f3e9;
-      text-align: center;
-      padding: 2rem;
-      font-size: 0.9rem;
-      color: #888;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>Oriane Oyono</h1>
-    <nav>
-      <a href="#">Accueil</a>
-      <a href="#about">À propos</a>
-      <a href="#products">Boutique</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+// pages/index.tsx
 
-  <section class="hero">
-    <h2>L’élégance au quotidien</h2>
-  </section>
+import Head from 'next/head'
+import Image from 'next/image'
 
-  <section class="about" id="about">
-    <h2>À propos</h2>
-    <p>Bienvenue chez Oriane Oyono Boutique. Découvrez une sélection raffinée d’accessoires de mode conçus pour sublimer votre style au quotidien. Chaque pièce est pensée avec soin pour révéler votre élégance naturelle.</p>
-  </section>
+export default function Home() {
+  const products = [
+    {
+      id: 1,
+      name: 'Robe Fleurie d’Été',
+      price: '39,99 €',
+      description: 'Une robe légère et colorée parfaite pour les beaux jours.',
+      image: '/robe.jpg',
+    },
+    {
+      id: 2,
+      name: 'Sac en Rotin Bohème',
+      price: '54,00 €',
+      description: 'Un sac à main élégant pour un style naturel et chic.',
+      image: '/sac.jpg',
+    },
+    {
+      id: 3,
+      name: 'Boucles d’oreilles dorées',
+      price: '22,50 €',
+      description: 'Des boucles minimalistes en acier inoxydable doré.',
+      image: '/boucles.jpg',
+    },
+  ]
 
-  <section class="products" id="products">
-    <h2>Nos produits phares</h2>
-    <div class="product-grid">
-      <div class="product">
-        <img src="https://images.unsplash.com/photo-1600185366328-abc9cd16d1fc" alt="Sac élégant">
-        <h3>Sac à main Élégance</h3>
-      </div>
-      <div class="product">
-        <img src="https://images.unsplash.com/photo-1592878904944-89f8c8f1bdf4" alt="Collier doré">
-        <h3>Collier Doré Lumière</h3>
-      </div>
-      <div class="product">
-        <img src="https://images.unsplash.com/photo-1603039546957-7d32a0e5e6c4" alt="Foulard chic">
-        <h3>Foulard Chic Beige</h3>
-      </div>
-    </div>
-  </section>
+  return (
+    <>
+      <Head>
+        <title>Oriane Oyono Boutique</title>
+        <meta name="description" content="Mode et accessoires féminins" />
+      </Head>
 
-  <section class="contact" id="contact">
-    <h2>Contact</h2>
-    <p>Suivez-nous sur Instagram @orianeoyono.boutique ou envoyez-nous un email à <a href="mailto:contact@orianeoyono.com">contact@orianeoyono.com</a></p>
-  </section>
+      <main style={{ padding: '2rem' }}>
+        <h1 style={{ fontSize: '2rem', marginBottom: '1.5rem' }}>
+          Bienvenue chez <strong>Oriane Oyono Boutique</strong>
+        </h1>
 
-  <footer>
-    &copy; 2025 Oriane Oyono Boutique — Tous droits réservés
-  </footer>
-</body>
-</html>
-
+        <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
+          {products.map((product) => (
+            <div key={product.id} style={{
+              border: '1px solid #ddd',
+              borderRadius: '12px',
+              padding: '1rem',
+              width: '300px',
+              boxShadow: '0 2px 6px rgba(0,0,0,0.1)'
+            }}>
+              <Image
+                src={product.image}
+                alt={product.name}
+                width={300}
+                height={300}
+                style={{ borderRadius: '10px', objectFit: 'cover' }}
+              />
+              <h2 style={{ marginTop: '1rem', fontSize: '1.2rem' }}>{product.name}</h2>
+              <p style={{ fontStyle: 'italic', color: '#666' }}>{product.description}</p>
+              <p style={{ fontWeight: 'bold', marginTop: '0.5rem' }}>{product.price}</p>
+            </div>
+          ))}
+        </div>
+      </main>
+    </>
+  )
+}
