@@ -1,68 +1,98 @@
-// pages/index.tsx
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Oriane Oyono Boutique</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #fefefe;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .product {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      background-color: white;
+    }
+    .product img {
+      width: 100%;
+      border-radius: 8px;
+      height: auto;
+    }
+    .product h2 {
+      font-size: 1.2em;
+      margin: 10px 0 5px;
+    }
+    .product p {
+      margin: 4px 0;
+    }
+    .price {
+      font-weight: bold;
+      color: #d6006e;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
 
-import Head from 'next/head'
-import Image from 'next/image'
+  <h1>Bienvenue chez Oriane Oyono Boutique</h1>
 
-export default function Home() {
-  const products = [
-    {
-      id: 1,
-      name: 'Robe Fleurie d’Été',
-      price: '39,99 €',
-      description: 'Une robe légère et colorée parfaite pour les beaux jours.',
-      image: '/robe.jpg',
-    },
-    {
-      id: 2,
-      name: 'Sac en Rotin Bohème',
-      price: '54,00 €',
-      description: 'Un sac à main élégant pour un style naturel et chic.',
-      image: '/sac.jpg',
-    },
-    {
-      id: 3,
-      name: 'Boucles d’oreilles dorées',
-      price: '22,50 €',
-      description: 'Des boucles minimalistes en acier inoxydable doré.',
-      image: '/boucles.jpg',
-    },
-  ]
+  <div class="products">
+    <div class="product">
+      <img src="robe.jpg" alt="Robe Fleurie d’Été">
+      <h2>Robe Fleurie d’Été</h2>
+      <p>Une robe légère et colorée parfaite pour les beaux jours.</p>
+      <p class="price">39,99 €</p>
+    </div>
 
-  return (
-    <>
-      <Head>
-        <title>Oriane Oyono Boutique</title>
-        <meta name="description" content="Mode et accessoires féminins" />
-      </Head>
+    <div class="product">
+      <img src="sac.jpg" alt="Sac en Rotin Bohème">
+      <h2>Sac en Rotin Bohème</h2>
+      <p>Un sac à main élégant pour un style naturel et chic.</p>
+      <p class="price">54,00 €</p>
+    </div>
 
-      <main style={{ padding: '2rem' }}>
-        <h1 style={{ fontSize: '2rem', marginBottom: '1.5rem' }}>
-          Bienvenue chez <strong>Oriane Oyono Boutique</strong>
-        </h1>
+    <div class="product">
+      <img src="boucles.jpg" alt="Boucles d’oreilles dorées">
+      <h2>Boucles d’oreilles dorées</h2>
+      <p>Des boucles minimalistes en acier inoxydable doré.</p>
+      <p class="price">22,50 €</p>
+    </div>
 
-        <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
-          {products.map((product) => (
-            <div key={product.id} style={{
-              border: '1px solid #ddd',
-              borderRadius: '12px',
-              padding: '1rem',
-              width: '300px',
-              boxShadow: '0 2px 6px rgba(0,0,0,0.1)'
-            }}>
-              <Image
-                src={product.image}
-                alt={product.name}
-                width={300}
-                height={300}
-                style={{ borderRadius: '10px', objectFit: 'cover' }}
-              />
-              <h2 style={{ marginTop: '1rem', fontSize: '1.2rem' }}>{product.name}</h2>
-              <p style={{ fontStyle: 'italic', color: '#666' }}>{product.description}</p>
-              <p style={{ fontWeight: 'bold', marginTop: '0.5rem' }}>{product.price}</p>
-            </div>
-          ))}
-        </div>
-      </main>
-    </>
-  )
-}
+    <div class="product">
+      <img src="chemise.jpg" alt="Chemise en lin">
+      <h2>Chemise en lin naturel</h2>
+      <p>Confortable, légère et respirante. Idéale pour l’été.</p>
+      <p class="price">45,90 €</p>
+    </div>
+
+    <div class="product">
+      <img src="lunettes.jpg" alt="Lunettes de soleil">
+      <h2>Lunettes de soleil oversize</h2>
+      <p>Protection UV400 et look glamour garanti.</p>
+      <p class="price">29,99 €</p>
+    </div>
+
+    <div class="product">
+      <img src="sandales.jpg" alt="Sandales en cuir">
+      <h2>Sandales en cuir beige</h2>
+      <p>Fabriquées à la main, confortables et élégantes.</p>
+      <p class="price">64,00 €</p>
+    </div>
+  </div>
+
+</body>
+</html>
